@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Registro de incidencias – IES Camp de Morvedre</title>
+  <meta name="description" content="Formulario para comunicar averías e incidencias en las aulas y espacios del instituto.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/estilos.css">
+  <script src="js/formulario.js" defer></script>
+  <!-- Aquí va el código de seguimiento de Microsoft Clarity (paso 1.3), justo antes de </head> -->
+</head>
+<body>
+  <a class="saltar" href="#form-incidencia">Saltar al formulario</a>
+
+  <header class="cabecera">
+    <div class="contenedor">
+      <p class="cabecera__centro">IES Camp de Morvedre · Mantenimiento</p>
+      <h1>Registro de incidencias</h1>
+      <p class="cabecera__intro">Avisa de cualquier avería en aulas, equipos o instalaciones. Tardas menos de 2 minutos.</p>
+    </div>
+  </header>
+
+  <main class="contenedor">
+    <form id="form-incidencia" class="formulario" novalidate>
+      <p class="nota-obligatorios">Los campos marcados con <span class="obligatorio" aria-hidden="true">*</span> son obligatorios.</p>
+
+      <section class="bloque" aria-labelledby="titulo-datos">
+        <h2 id="titulo-datos" class="bloque__titulo"><span class="bloque__num" aria-hidden="true">1</span> Tus datos</h2>
+
+        <div class="campo">
+          <label for="nombre">Nombre y apellidos <span class="obligatorio" aria-hidden="true">*</span></label>
+          <input type="text" id="nombre" name="nombre" autocomplete="name" required>
+        </div>
+
+        <div class="campo">
+          <label for="email">Correo electrónico <span class="obligatorio" aria-hidden="true">*</span></label>
+          <p class="ayuda" id="ayuda-email">Te avisaremos aquí cuando se resuelva. Ejemplo: nombre@ejemplo.com</p>
+          <input type="email" id="email" name="email" autocomplete="email" inputmode="email" aria-describedby="ayuda-email" required>
+        </div>
+      </section>
+
+      <section class="bloque" aria-labelledby="titulo-incidencia">
+        <h2 id="titulo-incidencia" class="bloque__titulo"><span class="bloque__num" aria-hidden="true">2</span> La incidencia</h2>
+
+        <div class="campo">
+          <label for="ubicacion">Ubicación (aula o espacio) <span class="obligatorio" aria-hidden="true">*</span></label>
+          <select id="ubicacion" name="ubicacion" required>
+            <option value="">Elige un aula o espacio…</option>
+            <optgroup label="Planta baja">
+              <option value="conserjeria">Conserjería</option>
+              <option value="secretaria">Secretaría</option>
+              <option value="biblioteca">Biblioteca</option>
+              <option value="salon-actos">Salón de actos</option>
+              <option value="gimnasio">Gimnasio</option>
+            </optgroup>
+            <optgroup label="Primera planta">
+              <option value="aula-1.01">Aula 1.01</option>
+              <option value="aula-1.02">Aula 1.02</option>
+              <option value="aula-1.03">Aula 1.03</option>
+              <option value="aula-1.04">Aula 1.04</option>
+              <option value="sala-profesorado">Sala del profesorado</option>
+            </optgroup>
+            <optgroup label="Segunda planta">
+              <option value="aula-2.12">Aula 2.12</option>
+              <option value="aula-2.13">Aula 2.13</option>
+              <option value="aula-2.14">Aula 2.14</option>
+              <option value="aula-2.15">Aula 2.15</option>
+            </optgroup>
+            <optgroup label="Informática">
+              <option value="informatica-1">Aula de informática 1</option>
+              <option value="informatica-2">Aula de informática 2</option>
+              <option value="informatica-3">Aula de informática 3</option>
+            </optgroup>
+            <optgroup label="Exteriores">
+              <option value="patio">Patio</option>
+              <option value="aparcamiento">Aparcamiento</option>
+              <option value="otro-espacio">Otro espacio</option>
+            </optgroup>
+          </select>
+        </div>
+
+        <fieldset class="campo grupo-opciones">
+          <legend>Tipo de incidencia <span class="obligatorio" aria-hidden="true">*</span></legend>
+          <div class="opciones">
+            <div class="opcion">
+              <input type="radio" id="tipo-hardware" name="tipo" value="hardware" required>
+              <label for="tipo-hardware">Hardware <span class="opcion__ej">ordenador, proyector, impresora</span></label>
+            </div>
+            <div class="opcion">
+              <input type="radio" id="tipo-software" name="tipo" value="software">
+              <label for="tipo-software">Software <span class="opcion__ej">programas, sistema, licencias</span></label>
+            </div>
+            <div class="opcion">
+              <input type="radio" id="tipo-red" name="tipo" value="red">
+              <label for="tipo-red">Red <span class="opcion__ej">internet, wifi, cable</span></label>
+            </div>
+            <div class="opcion">
+              <input type="radio" id="tipo-mobiliario" name="tipo" value="mobiliario">
+              <label for="tipo-mobiliario">Mobiliario <span class="opcion__ej">mesas, sillas, persianas</span></label>
+            </div>
+            <div class="opcion">
+              <input type="radio" id="tipo-otro" name="tipo" value="otro">
+              <label for="tipo-otro">Otro</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="inventario">Nº de inventario del equipo <span class="opcional">(opcional)</span></label>
+          <p class="ayuda" id="ayuda-inventario">Está en la pegatina del equipo. Ejemplo: INF-0234</p>
+          <input type="text" id="inventario" name="inventario" autocomplete="off" aria-describedby="ayuda-inventario">
+        </div>
+
+        <fieldset class="campo grupo-opciones">
+          <legend>Prioridad <span class="obligatorio" aria-hidden="true">*</span></legend>
+          <div class="opciones opciones--fila">
+            <div class="opcion">
+              <input type="radio" id="prio-baja" name="prioridad" value="baja" required>
+              <label for="prio-baja">Baja</label>
+            </div>
+            <div class="opcion">
+              <input type="radio" id="prio-media" name="prioridad" value="media">
+              <label for="prio-media">Media</label>
+            </div>
+            <div class="opcion">
+              <input type="radio" id="prio-alta" name="prioridad" value="alta">
+              <label for="prio-alta">Alta</label>
+            </div>
+          </div>
+        </fieldset>
+
+        <div class="campo">
+          <label for="fecha">Fecha en que se detectó <span class="obligatorio" aria-hidden="true">*</span></label>
+          <input type="date" id="fecha" name="fecha" required>
+        </div>
+
+        <div class="campo">
+          <label for="descripcion">Descripción <span class="obligatorio" aria-hidden="true">*</span></label>
+          <p class="ayuda" id="ayuda-descripcion">Cuenta qué pasa y desde cuándo. Mínimo 20 caracteres.</p>
+          <textarea id="descripcion" name="descripcion" rows="5" minlength="20" aria-describedby="ayuda-descripcion" required></textarea>
+        </div>
+      </section>
+
+      <div class="acciones">
+        <button type="submit" class="boton boton--principal">Enviar incidencia</button>
+        <button type="reset" class="boton boton--secundario">Limpiar</button>
+      </div>
+    </form>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor">
+      <p>Prueba académica · 2º DAW · Diseño de Interfaces Web. Los datos no se envían a ningún servidor: usa siempre datos inventados.</p>
+    </div>
+  </footer>
+</body>
+</html>
