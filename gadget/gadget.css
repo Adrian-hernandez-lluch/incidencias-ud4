@@ -1,0 +1,355 @@
+/* ==========================================================
+   Gadget de accesibilidad · UD5 DIW
+   1) Fuentes  2) Ajustes que se aplican a la web  3) Estilos del gadget
+   Todos los tamaños del gadget van en rem para que crezcan con el texto.
+   ========================================================== */
+
+/* ---------- 1. Fuentes de lectura fácil (archivos en fuentes/) ---------- */
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fuentes/AtkinsonHyperlegible-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "Atkinson Hyperlegible";
+  src: url("fuentes/AtkinsonHyperlegible-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("fuentes/OpenDyslexic-Regular.woff2") format("woff2");
+  font-weight: 400;
+  font-display: swap;
+}
+@font-face {
+  font-family: "OpenDyslexic";
+  src: url("fuentes/OpenDyslexic-Bold.woff2") format("woff2");
+  font-weight: 700;
+  font-display: swap;
+}
+
+/* ---------- 2. Ajustes sobre la web ---------- */
+
+/* Tipografía */
+html[data-a11y-fuente="atkinson"] body,
+html[data-a11y-fuente="atkinson"] body * {
+  font-family: "Atkinson Hyperlegible", Arial, sans-serif !important;
+}
+html[data-a11y-fuente="opendyslexic"] body,
+html[data-a11y-fuente="opendyslexic"] body * {
+  font-family: "OpenDyslexic", "Comic Sans MS", sans-serif !important;
+}
+
+/* Tamaño del texto: solo funciona si la web usa rem */
+html[data-a11y-texto="1"] { font-size: 112.5% !important; }
+html[data-a11y-texto="2"] { font-size: 125% !important; }
+html[data-a11y-texto="3"] { font-size: 150% !important; }
+
+/* Escala de grises y simulación: el filtro va en el contenido, nunca en
+   html o body, porque rompería el position: fixed del gadget */
+html[data-a11y-color="grises"] body > :not(.a11y-gadget) { filter: grayscale(1); }
+html[data-a11y-simulacion="protanopia"] body > :not(.a11y-gadget) { filter: url("#a11y-protanopia"); }
+html[data-a11y-simulacion="deuteranopia"] body > :not(.a11y-gadget) { filter: url("#a11y-deuteranopia"); }
+html[data-a11y-simulacion="tritanopia"] body > :not(.a11y-gadget) { filter: url("#a11y-tritanopia"); }
+html[data-a11y-simulacion="acromatopsia"] body > :not(.a11y-gadget) { filter: grayscale(1); }
+
+/* Modo oscuro (contraste mínimo 7:1 en el texto) */
+html[data-a11y-color="oscuro"],
+html[data-a11y-color="oscuro"] body { background: #121212 !important; }
+html[data-a11y-color="oscuro"] body > :not(.a11y-gadget),
+html[data-a11y-color="oscuro"] body > :not(.a11y-gadget) * {
+  background-color: #121212 !important;
+  color: #e6e6e6 !important;
+  border-color: #9aa0a6 !important;
+  box-shadow: none !important;
+}
+html[data-a11y-color="oscuro"] body > :not(.a11y-gadget) a { color: #8ab4f8 !important; }
+html[data-a11y-color="oscuro"] body > :not(.a11y-gadget) :is(input, select, textarea, button) {
+  background-color: #1e1e1e !important;
+}
+html[data-a11y-color="oscuro"] body > :not(.a11y-gadget) input:checked + label {
+  border-color: #8ab4f8 !important;
+  outline: 2px solid #8ab4f8;
+}
+
+/* Alto contraste: negro, blanco y amarillo */
+html[data-a11y-color="contraste"],
+html[data-a11y-color="contraste"] body { background: #000 !important; }
+html[data-a11y-color="contraste"] body > :not(.a11y-gadget),
+html[data-a11y-color="contraste"] body > :not(.a11y-gadget) * {
+  background-color: #000 !important;
+  color: #fff !important;
+  border-color: #fff !important;
+  box-shadow: none !important;
+}
+html[data-a11y-color="contraste"] body > :not(.a11y-gadget) a { color: #ff0 !important; }
+html[data-a11y-color="contraste"] body > :not(.a11y-gadget) :is(h1, h2, h3, legend, label) { color: #ff0 !important; }
+html[data-a11y-color="contraste"] body > :not(.a11y-gadget) input:checked + label {
+  border-color: #ff0 !important;
+  outline: 3px solid #ff0;
+}
+
+/* Otras ayudas */
+html[data-a11y-enlaces] body > :not(.a11y-gadget) a {
+  text-decoration: underline !important;
+  text-decoration-thickness: 0.15em !important;
+  text-underline-offset: 0.2em;
+  outline: 0.125rem dashed currentColor;
+  outline-offset: 0.125rem;
+}
+html[data-a11y-foco] :focus-visible {
+  outline: 0.25rem solid #000 !important;
+  outline-offset: 0.125rem !important;
+  box-shadow: 0 0 0 0.5rem #ffdd00 !important;
+}
+html[data-a11y-interlineado] body > :not(.a11y-gadget) * {
+  line-height: 1.8 !important;
+  letter-spacing: 0.05em !important;
+  word-spacing: 0.12em !important;
+}
+html[data-a11y-interlineado] body > :not(.a11y-gadget) p { margin-bottom: 1.5em !important; }
+html[data-a11y-animaciones] *,
+html[data-a11y-animaciones] *::before,
+html[data-a11y-animaciones] *::after {
+  animation: none !important;
+  transition: none !important;
+  scroll-behavior: auto !important;
+}
+
+/* ---------- 3. Estilos del gadget ---------- */
+.a11y-gadget {
+  --a11y-azul: #1a4480;
+  --a11y-texto: #1b1b1b;
+  --a11y-borde: #5c5c5c;
+  --a11y-fondo: #ffffff;
+  --a11y-foco: #ffbf47;
+  font-size: 1rem;
+  line-height: 1.4;
+  color: var(--a11y-texto);
+}
+.a11y-gadget *,
+.a11y-gadget *::before,
+.a11y-gadget *::after { box-sizing: border-box; }
+
+.a11y-gadget :focus-visible {
+  outline: 0.1875rem solid var(--a11y-foco);
+  outline-offset: 0.125rem;
+  box-shadow: 0 0 0 0.3125rem #000;
+}
+
+/* Botón flotante: 56 px */
+.a11y-boton {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 10000;
+  display: grid;
+  place-items: center;
+  width: 3.5rem;
+  height: 3.5rem;
+  padding: 0;
+  border: 0.125rem solid #fff;
+  border-radius: 50%;
+  background: var(--a11y-azul);
+  color: #fff;
+  cursor: pointer;
+  box-shadow: 0 0.125rem 0.5rem rgb(0 0 0 / 0.35);
+}
+.a11y-boton:hover { background: #0f2c55; }
+.a11y-boton svg { width: 1.75rem; height: 1.75rem; }
+.a11y-boton__punto {
+  position: absolute;
+  top: 0.125rem;
+  right: 0.125rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  border: 0.125rem solid #fff;
+  border-radius: 50%;
+  background: #d83933;
+  display: none;
+}
+.a11y-boton--activo .a11y-boton__punto { display: block; }
+
+/* Panel lateral en escritorio */
+.a11y-panel {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 10001;
+  display: flex;
+  flex-direction: column;
+  width: min(22.5rem, 100%);
+  background: var(--a11y-fondo);
+  color: var(--a11y-texto);
+  box-shadow: -0.25rem 0 1rem rgb(0 0 0 / 0.3);
+}
+.a11y-panel[hidden] { display: none; }
+.a11y-panel:focus { outline: none; }
+.a11y-panel:focus-visible { outline: 0.1875rem solid var(--a11y-foco); outline-offset: -0.1875rem; box-shadow: none; }
+
+.a11y-panel__cabecera {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.75rem 1rem;
+  background: var(--a11y-azul);
+  color: #fff;
+}
+.a11y-panel__titulo { margin: 0; font-size: 1.25rem; color: #fff; }
+.a11y-cerrar {
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  padding: 0;
+  border: 0.125rem solid #fff;
+  border-radius: 0.5rem;
+  background: transparent;
+  color: #fff;
+  cursor: pointer;
+}
+.a11y-cerrar:hover { background: rgb(255 255 255 / 0.15); }
+
+.a11y-panel__cuerpo { flex: 1; overflow-y: auto; padding: 1rem; }
+
+.a11y-grupo { margin: 0 0 1.25rem; padding: 0; border: 0; }
+.a11y-grupo__titulo { margin-bottom: 0.5rem; padding: 0; font-weight: 700; font-size: 1rem; }
+
+.a11y-opciones { display: grid; grid-template-columns: repeat(auto-fit, minmax(6.5rem, 1fr)); gap: 0.5rem; }
+.a11y-grupo--texto .a11y-opciones { grid-template-columns: repeat(4, 1fr); }
+.a11y-grupo--fuente .a11y-opciones { grid-template-columns: 1fr; }
+.a11y-grupo--color .a11y-opciones { grid-template-columns: repeat(2, 1fr); }
+
+.a11y-opcion { position: relative; }
+.a11y-opcion input {
+  position: absolute;
+  opacity: 0;
+  width: 1px;
+  height: 1px;
+}
+.a11y-opcion__texto {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 2.75rem;
+  padding: 0.5rem;
+  border: 0.125rem solid var(--a11y-borde);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--a11y-texto);
+  text-align: center;
+  font-weight: 600;
+  cursor: pointer;
+}
+.a11y-opcion__texto:hover { border-color: var(--a11y-azul); }
+.a11y-opcion input:checked + .a11y-opcion__texto {
+  border-color: var(--a11y-azul);
+  background: var(--a11y-azul);
+  color: #fff;
+}
+.a11y-opcion input:checked + .a11y-opcion__texto::before { content: "✓ "; margin-right: 0.25rem; }
+.a11y-opcion input:focus-visible + .a11y-opcion__texto {
+  outline: 0.1875rem solid var(--a11y-foco);
+  outline-offset: 0.125rem;
+  box-shadow: 0 0 0 0.3125rem #000;
+}
+
+/* Cada tarjeta de tipografía se ve con su propia letra */
+.a11y-opcion__texto[data-valor="atkinson"] { font-family: "Atkinson Hyperlegible", Arial, sans-serif !important; }
+.a11y-opcion__texto[data-valor="opendyslexic"] { font-family: "OpenDyslexic", sans-serif !important; }
+.a11y-grupo--texto [data-valor="1"] { font-size: 1.125rem; }
+.a11y-grupo--texto [data-valor="2"] { font-size: 1.25rem; }
+.a11y-grupo--texto [data-valor="3"] { font-size: 1.5rem; }
+
+/* Interruptores (aria-pressed) */
+.a11y-interruptor {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+  min-height: 2.75rem;
+  margin-bottom: 0.5rem;
+  padding: 0.5rem 0.75rem;
+  border: 0.125rem solid var(--a11y-borde);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--a11y-texto);
+  font: inherit;
+  font-weight: 600;
+  text-align: left;
+  cursor: pointer;
+}
+.a11y-interruptor:hover { border-color: var(--a11y-azul); }
+.a11y-interruptor__marca {
+  position: relative;
+  flex: none;
+  width: 2.5rem;
+  height: 1.375rem;
+  border: 0.125rem solid var(--a11y-borde);
+  border-radius: 1rem;
+  background: #fff;
+}
+.a11y-interruptor__marca::after {
+  content: "";
+  position: absolute;
+  top: 0.125rem;
+  left: 0.125rem;
+  width: 0.875rem;
+  height: 0.875rem;
+  border-radius: 50%;
+  background: var(--a11y-borde);
+}
+.a11y-interruptor[aria-pressed="true"] { border-color: var(--a11y-azul); }
+.a11y-interruptor[aria-pressed="true"] .a11y-interruptor__marca { background: var(--a11y-azul); border-color: var(--a11y-azul); }
+.a11y-interruptor[aria-pressed="true"] .a11y-interruptor__marca::after { left: 1.25rem; background: #fff; }
+
+.a11y-panel__pie { padding: 0.75rem 1rem 1rem; border-top: 0.0625rem solid #c9c9c9; }
+.a11y-reset {
+  width: 100%;
+  min-height: 2.75rem;
+  border: 0.125rem solid var(--a11y-azul);
+  border-radius: 0.5rem;
+  background: #fff;
+  color: var(--a11y-azul);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.a11y-reset:hover { background: #e8eef7; }
+.a11y-aviso { min-height: 1.4em; margin: 0.5rem 0 0; font-size: 0.875rem; }
+
+/* Móvil: hoja inferior a ancho completo, que no tapa toda la página */
+@media (max-width: 40em) {
+  .a11y-panel {
+    top: auto;
+    left: 0;
+    width: 100%;
+    max-height: 80vh;
+    border-radius: 1rem 1rem 0 0;
+    box-shadow: 0 -0.25rem 1rem rgb(0 0 0 / 0.3);
+  }
+  .a11y-boton { right: 1rem; bottom: 1rem; }
+}
+
+/* Animación del panel solo si el sistema no pide reducir movimiento */
+@media (prefers-reduced-motion: no-preference) {
+  .a11y-panel:not([hidden]) { animation: a11y-entrar 0.2s ease-out; }
+  @keyframes a11y-entrar {
+    from { transform: translateX(1.5rem); opacity: 0; }
+    to { transform: none; opacity: 1; }
+  }
+}
+
+/* Modo de alto contraste de Windows */
+@media (forced-colors: active) {
+  .a11y-boton, .a11y-opcion__texto, .a11y-interruptor, .a11y-reset, .a11y-cerrar { border-color: ButtonText; }
+  .a11y-opcion input:checked + .a11y-opcion__texto { outline: 0.1875rem solid Highlight; outline-offset: -0.1875rem; }
+  .a11y-interruptor[aria-pressed="true"] .a11y-interruptor__marca { background: Highlight; }
+  .a11y-boton__punto { background: Highlight; }
+}
+
+/* El gadget no se imprime */
+@media print { .a11y-gadget { display: none; } }
