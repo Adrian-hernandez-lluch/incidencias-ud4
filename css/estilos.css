@@ -190,7 +190,8 @@ fieldset {
   display: block;
   min-height: 2.9rem;
   padding: 0.65rem 0.75rem 0.65rem 2.6rem;
-  border: 2px solid #c3c8cf;
+  /* WCAG 1.4.11: el borde de cada opción necesita al menos 3:1 (antes #c3c8cf, 1,7:1) */
+  border: 2px solid var(--color-borde);
   border-radius: var(--radio);
   font-weight: 500;
   cursor: pointer;
@@ -326,4 +327,14 @@ fieldset {
 
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; }
+}
+
+/* ---------- Modo de alto contraste de Windows (colores forzados) ---------- */
+@media (forced-colors: active) {
+  .opcion input:checked + label {
+    outline: 3px solid Highlight;
+    outline-offset: -3px;
+  }
+  .bloque__num { border-color: CanvasText; color: CanvasText; }
+  :focus-visible { outline-color: Highlight; }
 }
