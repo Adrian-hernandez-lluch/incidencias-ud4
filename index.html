@@ -54,29 +54,30 @@
 
         <div class="campo">
           <label for="ubicacion">Ubicación (aula o espacio) <span class="obligatorio" aria-hidden="true">*</span></label>
-          <select id="ubicacion" name="ubicacion" required>
+          <p class="ayuda" id="ayuda-ubicacion">Las aulas van por planta: el primer número es la planta (2.14 = segunda planta).</p>
+          <select id="ubicacion" name="ubicacion" aria-describedby="ayuda-ubicacion" required>
             <option value="">Elige un aula o espacio…</option>
-            <optgroup label="Planta baja">
+            <optgroup label="Planta baja · conserjería, secretaría, biblioteca…">
               <option value="conserjeria">Conserjería</option>
               <option value="secretaria">Secretaría</option>
               <option value="biblioteca">Biblioteca</option>
               <option value="salon-actos">Salón de actos</option>
               <option value="gimnasio">Gimnasio</option>
             </optgroup>
-            <optgroup label="Primera planta">
+            <optgroup label="Primera planta · aulas 1.01 a 1.04">
               <option value="aula-1.01">Aula 1.01</option>
               <option value="aula-1.02">Aula 1.02</option>
               <option value="aula-1.03">Aula 1.03</option>
               <option value="aula-1.04">Aula 1.04</option>
               <option value="sala-profesorado">Sala del profesorado</option>
             </optgroup>
-            <optgroup label="Segunda planta">
+            <optgroup label="Segunda planta · aulas 2.12 a 2.15">
               <option value="aula-2.12">Aula 2.12</option>
               <option value="aula-2.13">Aula 2.13</option>
               <option value="aula-2.14">Aula 2.14</option>
               <option value="aula-2.15">Aula 2.15</option>
             </optgroup>
-            <optgroup label="Informática">
+            <optgroup label="Aulas de informática">
               <option value="informatica-1">Aula de informática 1</option>
               <option value="informatica-2">Aula de informática 2</option>
               <option value="informatica-3">Aula de informática 3</option>
@@ -91,26 +92,27 @@
 
         <fieldset class="campo grupo-opciones">
           <legend>Tipo de incidencia <span class="obligatorio" aria-hidden="true">*</span></legend>
+          <p class="ayuda" id="ayuda-tipo">Elige según lo que falla. Si es un aparato (proyector, ordenador, pantalla…), es <strong>Hardware</strong>; si no hay internet, es <strong>Red</strong>.</p>
           <div class="opciones">
             <div class="opcion">
-              <input type="radio" id="tipo-hardware" name="tipo" value="hardware" required>
-              <label for="tipo-hardware">Hardware <span class="opcion__ej">ordenador, proyector, impresora</span></label>
+              <input type="radio" id="tipo-hardware" name="tipo" value="hardware" aria-describedby="ayuda-tipo" required>
+              <label for="tipo-hardware">Hardware <span class="opcion__ej">Aparatos: ordenador, proyector, pantalla, impresora</span></label>
             </div>
             <div class="opcion">
               <input type="radio" id="tipo-software" name="tipo" value="software">
-              <label for="tipo-software">Software <span class="opcion__ej">programas, sistema, licencias</span></label>
+              <label for="tipo-software">Software <span class="opcion__ej">Programas, sistema operativo, licencias</span></label>
             </div>
             <div class="opcion">
               <input type="radio" id="tipo-red" name="tipo" value="red">
-              <label for="tipo-red">Red <span class="opcion__ej">internet, wifi, cable</span></label>
+              <label for="tipo-red">Red <span class="opcion__ej">Sin internet, wifi, cable de red</span></label>
             </div>
             <div class="opcion">
               <input type="radio" id="tipo-mobiliario" name="tipo" value="mobiliario">
-              <label for="tipo-mobiliario">Mobiliario <span class="opcion__ej">mesas, sillas, persianas</span></label>
+              <label for="tipo-mobiliario">Mobiliario <span class="opcion__ej">Mesas, sillas, persianas, pizarras</span></label>
             </div>
-            <div class="opcion">
+            <div class="opcion opcion--otro">
               <input type="radio" id="tipo-otro" name="tipo" value="otro">
-              <label for="tipo-otro">Otro</label>
+              <label for="tipo-otro">Otro <span class="opcion__ej">Solo si no encaja en ninguna de las anteriores</span></label>
             </div>
           </div>
         </fieldset>

@@ -115,9 +115,12 @@ body {
   width: 1.8rem;
   height: 1.8rem;
   border-radius: 50%;
-  background: var(--color-primario);
-  color: #fff;
+  /* Mejora 2ª ronda: sin relleno, para que no parezca un botón */
+  background: transparent;
+  border: 2px solid var(--color-primario);
+  color: var(--color-primario);
   font-size: 0.95rem;
+  pointer-events: none;
 }
 
 .campo { margin: 0 0 1.25rem; }
@@ -207,10 +210,13 @@ fieldset {
 
 .opcion__ej {
   display: block;
-  font-size: 0.8rem;
+  /* Mejora 2ª ronda: ejemplos más grandes y oscuros para elegir bien el tipo */
+  font-size: 0.9rem;
   font-weight: 400;
-  color: var(--color-texto-suave);
+  color: var(--color-texto);
 }
+.opcion--otro { margin-top: 0.5rem; }
+.opcion--otro label { border-style: dashed; }
 
 /* ---------- Botones ---------- */
 .acciones {
@@ -275,10 +281,15 @@ fieldset {
 }
 
 .contador {
-  color: #555;
+  /* Mejora 2ª ronda: texto de ayuda normal, alineado a la izquierda,
+     para que no parezca un control que se pueda pulsar */
+  color: var(--color-texto-suave);
   font-size: 0.85rem;
+  font-style: italic;
   margin: 0.25rem 0 0;
-  text-align: right;
+  text-align: left;
+  pointer-events: none;
+  user-select: none;
 }
 
 .resumen-errores {
