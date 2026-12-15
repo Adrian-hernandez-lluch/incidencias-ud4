@@ -177,7 +177,11 @@
 
     contenedor.appendChild(boton);
     contenedor.appendChild(panel);
-    document.body.appendChild(contenedor);
+    // El gadget va justo después del enlace «Saltar al contenido» (si existe),
+    // para llegar a él con pocas pulsaciones de Tab
+    var saltar = document.querySelector('body > a[href^="#"]');
+    if (saltar) saltar.insertAdjacentElement('afterend', contenedor);
+    else document.body.insertBefore(contenedor, document.body.firstChild);
 
     boton.addEventListener('click', function () { panel.hidden ? abrir() : cerrarPanel(); });
     cerrar.addEventListener('click', cerrarPanel);
