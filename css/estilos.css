@@ -338,3 +338,13 @@ fieldset {
   .bloque__num { border-color: CanvasText; color: CanvasText; }
   :focus-visible { outline-color: Highlight; }
 }
+
+/* ---------- Integración con el gadget de accesibilidad ---------- */
+/* Los mensajes de error y de confirmación conservan su color en los modos del gadget */
+html[data-a11y-color="oscuro"] body .formulario .error,
+html[data-a11y-color="oscuro"] body .formulario .resumen-errores h2,
+html[data-a11y-color="oscuro"] body .formulario .obligatorio { color: #ff8a80 !important; }
+html[data-a11y-color="oscuro"] body .formulario .confirmacion { border-color: #81c995 !important; }
+html[data-a11y-color="contraste"] body .formulario .error,
+html[data-a11y-color="contraste"] body .formulario .resumen-errores h2 { color: #ff0 !important; }
+html[data-a11y-color] body .formulario [aria-invalid="true"] { border-width: 3px !important; border-style: dashed !important; }
