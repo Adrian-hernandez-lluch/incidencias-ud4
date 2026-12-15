@@ -90,12 +90,12 @@
           </select>
         </div>
 
-        <fieldset class="campo grupo-opciones">
+        <fieldset class="campo grupo-opciones" aria-describedby="ayuda-tipo">
           <legend>Tipo de incidencia <span class="obligatorio" aria-hidden="true">*</span></legend>
           <p class="ayuda" id="ayuda-tipo">Elige según lo que falla. Si es un aparato (proyector, ordenador, pantalla…), es <strong>Hardware</strong>; si no hay internet, es <strong>Red</strong>.</p>
           <div class="opciones">
             <div class="opcion">
-              <input type="radio" id="tipo-hardware" name="tipo" value="hardware" aria-describedby="ayuda-tipo" required>
+              <input type="radio" id="tipo-hardware" name="tipo" value="hardware" required>
               <label for="tipo-hardware">Hardware <span class="opcion__ej">Aparatos: ordenador, proyector, pantalla, impresora</span></label>
             </div>
             <div class="opcion">
